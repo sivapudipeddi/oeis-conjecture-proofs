@@ -1,0 +1,393 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{url}
+
+% Page layout for A4
+\ifdefined\pdfpagewidth\pdfpagewidth=\paperwidth\pdfpageheight=\paperheight\fi
+\setlength{\textwidth}{6.1in}
+\setlength{\oddsidemargin}{0.085in}
+\setlength{\evensidemargin}{0.085in}
+\setlength{\textheight}{9.3in}
+\setlength{\topmargin}{0.1in}
+\setlength{\headheight}{0pt}
+\setlength{\headsep}{0pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remarkaux}[theorem]{Remark}
+\newenvironment{remark}{\begin{remarkaux}\normalfont}{\end{remarkaux}}
+
+% Proof environment (no extra packages needed)
+\newif\ifqedplaced
+\newcommand{\qedbox}{\unskip\nobreak\hfil\penalty50\hskip1em\null\nobreak\hfil$\square$%
+  {\parfillskip=0pt\finalhyphendemerits=0\par}}
+\newcommand{\qedhere}{\qedbox\global\qedplacedtrue}
+\newenvironment{proof}[1][Proof]{\par\addvspace{\medskipamount}\global\qedplacedfalse
+  \noindent\textit{#1.}\ \ignorespaces}{\ifqedplaced\else\qedbox\fi\par\addvspace{\medskipamount}}
+
+\newcommand{\sub}{\mathrm{sub}_t}
+\newcommand{\rb}[1]{\widetilde{\gamma}_{#1}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+
+\title{\vspace{-0.9in}Sub-total domination and singleton rainbow domination\\ in graphs with even degrees}
+\author{Siva Pudipeddi}
+\date{Draft of 19 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The sub-total domination number $\sub(G)$ of a graph $G$ of order $n$ is the least $t$ such that the $t$
+largest degrees of $G$ sum to at least $n$. The singleton $k$-rainbow domination number $\rb{k}(G)$ is the
+least number of colored vertices when each vertex is blank or receives exactly one of $k$ colors, and every
+blank vertex has a neighbor of each color. For nontrivial connected graphs with all degrees even, and for
+every $k\ge 1$, we determine the best possible slope $\alpha_k$ in a linear bound
+$\sub(G)\le \alpha_k\,\rb{k}(G)+\beta$. It is $3/2$, $1$ and $7/12$ for $k=1,2,3$, and $1/2$ for all $k\ge 4$.
+The computer-generated conjecture $2\sub(G)-1\le\rb{3}(G)$ for this class was recently refuted by a graph
+of order $13$. We show that $13$ is the minimum order of a counterexample and that the inequality fails by an
+arbitrarily large amount. These results are formalized in Lean~4.
+\end{abstract}
+
+\noindent\textbf{Keywords:} sub-total domination, total Slater number, rainbow domination, Eulerian graph, degree sequence.
+
+\noindent\textbf{MSC 2020:} 05C69, 05C45, 05C07, 68V20.
+
+\section{Introduction}
+
+All graphs are finite, simple and undirected. Let $G$ have order $n$ and degrees $d_1\ge d_2\ge\dots\ge d_n$.
+The \emph{sub-total domination number} of $G$ is
+\[
+  \sub(G)=\min\{t : d_1+\dots+d_t\ge n\}.
+\]
+It was introduced by Gentner and Rautenbach~\cite{GR} as a total-domination analogue of the Slater number, and
+was studied further by Davila~\cite{Davila}. It is defined for every graph without isolated vertices, and there it
+is a lower bound on the total domination number $\gamma_t(G)$. Such bounds fit into the degree sequence index
+strategy of Caro and Pepper~\cite{CP}.
+
+A \emph{valid $k$-coloring} of $G$ leaves each vertex blank or gives it exactly one of $k$ colors, in such a way that
+every blank vertex has a neighbor of each color. The least number of colored vertices is the
+\emph{singleton $k$-rainbow domination number} $\rb{k}(G)$. Thus $\rb{1}(G)$ is the domination number.
+In the more common version of $k$-rainbow domination, introduced by Bre\v{s}ar, Henning and Rall~\cite{BHR}, a vertex
+may receive several colors. The singleton version has been studied in
+\cite{BBGMS,GLR,Lange,Zerovnik}, among others, and it is the version computed by the software package
+GraphCalc~\cite{GraphCalc}.
+
+We call a connected graph with at least two vertices and all degrees even a \emph{nontrivial Eulerian graph}. Our main result
+compares the two parameters on this class.
+
+\begin{theorem}\label{thm:main}
+Let $G$ be a nontrivial Eulerian graph. Then
+\[
+  \sub(G)\le\ceil{\tfrac32\,\rb{1}(G)},\qquad
+  \sub(G)\le\rb{2}(G),\qquad
+  \sub(G)\le\ceil{\tfrac7{12}\,\rb{3}(G)},
+\]
+and $\sub(G)\le\ceil{\frac12\,\rb{k}(G)}$ for every $k\ge4$. Put
+$\alpha_1=\frac32$, $\alpha_2=1$, $\alpha_3=\frac7{12}$ and $\alpha_k=\frac12$ for $k\ge4$. If $\alpha$ and $\beta$ are
+constants such that $\sub(G)\le\alpha\,\rb{k}(G)+\beta$ for every nontrivial Eulerian graph $G$, then
+$\alpha\ge\alpha_k$.
+\end{theorem}
+
+The question arose from AutoGraphForge~\cite{AGF}, a system that generates graph-theoretic conjectures. One of its
+entries (identifier \texttt{4a1ef32d}) states that
+\begin{equation}\label{eq:conj}
+  2\sub(G)-1\le\rb{3}(G)\qquad\text{for every nontrivial Eulerian graph }G.
+\end{equation}
+Bathula~\cite{Bathula} published a counterexample of order $13$ on 29 November 2026. We add the following.
+
+\begin{theorem}\label{thm:order}
+Every counterexample to~\eqref{eq:conj} has at least $13$ vertices, and this is best possible.
+Moreover, for every $D$ there is a nontrivial Eulerian graph $G$ with $2\sub(G)-1>\rb{3}(G)+D$.
+\end{theorem}
+
+\paragraph{Relation to earlier work.}
+Part of the case $k=2$ is known. For graphs without isolated vertices,
+$\sub(G)\le\gamma_t(G)$ by~\cite{GR,Davila}. Furuya~\cite{Furuya} proved that $\gamma_t(G)$ is at most the ordinary
+$2$-rainbow domination number (see also~\cite{BBGMS}), which is at most $\rb{2}(G)$. Hence $\sub(G)\le\rb{2}(G)$.
+For $4$-regular graphs the bound for $k=3$ follows from the
+known inequality $\rb{3}(G)\ge\frac37n$, a case of a degree bound of G\"oz\"upek, Lange and
+Raczek~\cite{GLR} (see~\cite[Corollary~2]{Lange}). We are not aware of earlier statements of the remaining bounds, of the
+optimality of $\frac7{12}$, or of Theorem~\ref{thm:order}.
+
+\section{The upper bounds}
+
+For a set $S$ of vertices write $D(S)=\sum_{v\in S}\deg v$. Note that $\sub(G)\le t$ as soon as some set of at most $t$
+vertices has degree sum at least $n$. Given a valid $k$-coloring, let $C$ be the set of colored vertices and $U$ the set of
+blank vertices, and put $c=|C|$ and $u=|U|$, so that $n=c+u$.
+
+\begin{lemma}\label{lem:demand}
+For every valid $k$-coloring, $D(C)\ge ku$.
+\end{lemma}
+\begin{proof}
+Let $C_i$ be the set of vertices of color $i$. Every blank vertex has a neighbor in $C_i$, so $u\le D(C_i)$.
+Sum over the $k$ colors.
+\end{proof}
+
+\begin{lemma}\label{lem:avg}
+If $0\le t\le|S|$ and $S\neq\emptyset$, then some $t$-subset of $S$ has degree sum at least $\frac{t}{|S|}D(S)$.
+\end{lemma}
+\begin{proof}
+Take $t$ vertices of largest degree in $S$.
+\end{proof}
+
+\begin{proposition}\label{prop:engine}
+Let $G$ be a graph with minimum degree at least $2$, with a valid $k$-coloring that has $c$ colored vertices, where $k\ge1$.
+Suppose that every blank vertex has degree at least $e$, where $e\ge2$. Let $t$ be an integer with
+\[
+  t\ge c\left(\frac1k+\frac1e\right)\qquad\text{and}\qquad 2t\ge c,
+\]
+and suppose in addition that $t\ge c$ if $e=2$. Then $\sub(G)\le t$.
+\end{proposition}
+\begin{proof}
+If there is a blank vertex, then it has a colored neighbor. Hence $c\ge1$.
+The whole vertex set has degree sum at least $2n\ge n$, so we may assume that $t<n$.
+
+\emph{Case 1: $u<t$.} Since $t-u<n-u=c$, we can choose all blank vertices and $t-u$ colored vertices. Their degree sum is at
+least
+\[
+  eu+2(t-u)=2t+(e-2)u .
+\]
+If $e\ge3$, this is at least $c+u=n$. If $e=2$, it equals $t+t\ge c+u=n$, because $t\ge c$ and $t>u$.
+
+\emph{Case 2: $u\ge t$ and $et\ge n$.} Any $t$ blank vertices have degree sum at least $et\ge n$.
+
+\emph{Case 3: $u\ge t$ and $et<n$.} Here $c+u=n>et\ge c\left(\frac ek+1\right)$, and therefore
+\begin{equation}\label{eq:many}
+  ku>ec .
+\end{equation}
+Suppose first that $t\le c$. By Lemmas~\ref{lem:demand} and~\ref{lem:avg}, some $t$ colored vertices have degree sum at least
+\[
+  \frac tc\,ku\ \ge\ \left(\frac1k+\frac1e\right)ku\ =\ u+\frac{ku}{e}\ >\ u+c\ =\ n,
+\]
+where the last inequality is~\eqref{eq:many}.
+
+Now suppose that $t>c$. Take all of $C$ and $t-c$ blank vertices, which is possible because $u\ge t$. The degree sum is
+at least $ku+e(t-c)$. If $k\ge2$, this is at least $2u\ge u+t>u+c=n$. If $k=1$, then
+$e(t-c)\ge c(e+1)-ec=c$, and the degree sum is at least $u+c=n$.
+\end{proof}
+
+\begin{proof}[Proof of the upper bounds in Theorem~\ref{thm:main}]
+Let $G$ be a nontrivial Eulerian graph. It has no isolated vertex, so every degree is at least $2$. Take a valid $k$-coloring with
+$c=\rb{k}(G)$ colored vertices. A blank vertex has at least $k$ neighbors. In each case below we apply
+Proposition~\ref{prop:engine} with the stated values.
+\begin{itemize}
+\item $k=1$: take $e=2$ and $t=\ceil{\frac32c}$.
+\item $k=2$: take $e=2$ and $t=c$.
+\item $k=3$: a blank vertex has at least three neighbors and even degree, so we may take $e=4$. Since
+$\frac13+\frac14=\frac7{12}$, we take $t=\ceil{\frac7{12}c}$.
+\item $k\ge4$: take $e=k$ and $t=\ceil{\frac12c}$, and note that $\frac2k\le\frac12$.\qedhere
+\end{itemize}
+\end{proof}
+
+\section{Optimality}
+
+\begin{lemma}\label{lem:regular}
+Let $G$ be a $d$-regular graph of order $n$ with $d\ge1$. Then $\sub(G)=\ceil{n/d}$, and
+$\rb{k}(G)\ge\frac{kn}{k+d}$ for every $k\ge1$.
+\end{lemma}
+\begin{proof}
+The first statement is immediate, and appears in~\cite{Davila}. The second follows from the degree bounds in~\cite{GLR}; directly,
+Lemma~\ref{lem:demand} gives $dc\ge k(n-c)$.
+\end{proof}
+
+We use cyclic covers. Let $B$ be a connected graph, let $ab$ be an edge of $B$ that is not a bridge, and let $q\ge1$.
+The graph $B_q$ has vertex set $V(B)\times\Z_q$. Each edge $vw\ne ab$ of $B$ gives the edges
+$(v,i)(w,i)$, and the edge $ab$ gives the edges $(a,i)(b,i+1)$, for all $i\in\Z_q$.
+
+\begin{lemma}\label{lem:cover}
+The graph $B_q$ is connected, and $(v,i)$ has the same degree in $B_q$ as $v$ has in $B$. If $B$ has a valid $k$-coloring
+with $r$ colored vertices, then $B_q$ has one with $rq$ colored vertices.
+\end{lemma}
+\begin{proof}
+Since $B-ab$ is connected, all vertices with the same second coordinate $i$ lie in one component of $B_q$. The edge
+$(a,i)(b,i+1)$ joins this component to the one for $i+1$, so $B_q$ is connected. The neighbors of $(v,i)$ correspond bijectively to the
+neighbors of $v$ under the projection to $V(B)$. This gives the statement on degrees, and it shows that giving $(v,i)$ the
+color of $v$ turns a valid coloring of $B$ into one of $B_q$.
+\end{proof}
+
+Let $H$ be the graph formed by two disjoint copies of $K_{3,4}$ and a perfect matching between their parts of size four; see
+Figure~\ref{fig:H}. It is connected, bipartite and $4$-regular, and has order $14$. It is the case $d=4$ of a family used
+for a different problem in~\cite{Vajda}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[every node/.style={circle,draw,inner sep=0pt,minimum size=15pt,font=\small},scale=1.0]
+\foreach \c/\y in {1/3.6,2/2.1,3/0.6}{
+  \node[fill=black!12] (a\c) at (0,\y) {\c};
+  \node[fill=black!12] (b\c) at (8.4,\y) {\c};}
+\foreach \j/\y in {1/4.2,2/2.8,3/1.4,4/0}{
+  \node (x\j) at (2.8,\y) {};
+  \node (y\j) at (5.6,\y) {};}
+\foreach \c in {1,2,3}{\foreach \j in {1,2,3,4}{\draw (a\c)--(x\j);\draw (b\c)--(y\j);}}
+\foreach \j in {1,2,3,4}{\draw[very thick] (x\j)--(y\j);}
+\end{tikzpicture}
+\caption{The graph $H$ with a valid $3$-coloring that uses six colored vertices. The numbers are colors, the empty circles are
+blank vertices, and the matching between the two copies of $K_{3,4}$ is drawn thick.}
+\label{fig:H}
+\end{figure}
+
+\begin{proposition}\label{prop:families}
+For every $q\ge1$ there are nontrivial Eulerian graphs with the following values.
+\begin{center}
+\begin{tabular}{llll}
+\hline
+$k$ & Graph & $\rb{k}$ & $\sub$\\
+\hline
+$1$ & cycle $C_{6q}$ & $2q$ & $3q$\\
+$2$ & cycle $C_{4q}$ & $2q$ & $2q$\\
+$3$ & cover $H_q$ & $6q$ & $\ceil{7q/2}$\\
+$\ge3$ & cycle $C_{4q}$ & $4q$ & $2q$\\
+\hline
+\end{tabular}
+\end{center}
+\end{proposition}
+\begin{proof}
+The values of $\sub$ follow from Lemma~\ref{lem:regular}. Coloring every third vertex of $C_{6q}$ is valid for $k=1$. Coloring
+every second vertex of $C_{4q}$, with the two colors alternating, is valid for $k=2$. Both are optimal by
+Lemma~\ref{lem:regular}, which gives the lower bounds $6q/3$ and $8q/4$. If $k\ge3$, a vertex of degree two cannot be blank, so
+$\rb{k}(C_{4q})=4q$. Finally, $H$ has a valid $3$-coloring with six colored vertices, so $\rb{3}(H_q)\le6q$ by
+Lemma~\ref{lem:cover}, where any edge of $H$ may serve as $ab$ because $H$ has no bridge. Lemma~\ref{lem:regular} gives
+$\rb{3}(H_q)\ge\frac{3\cdot14q}{7}=6q$.
+\end{proof}
+
+\begin{proof}[Proof of the optimality in Theorem~\ref{thm:main}]
+Suppose that $\sub(G)\le\alpha\,\rb{k}(G)+\beta$ on the whole class. Apply this to the family for $k$ in
+Proposition~\ref{prop:families}, divide by $q$ and let $q\to\infty$. This gives
+$3\le2\alpha$, $2\le2\alpha$, $\frac72\le6\alpha$ and $2\le4\alpha$ for $k=1$, $k=2$, $k=3$ and $k\ge4$, respectively.
+\end{proof}
+
+All graphs in Proposition~\ref{prop:families} used for the values $k=1,2,3$ and $k\ge4$ attain equality in the upper bounds of
+Theorem~\ref{thm:main}. For $k=3$ this holds because $\ceil{\frac7{12}\cdot6q}=\ceil{\frac{7q}2}$.
+
+\begin{remark}\label{rem:parity}
+Parity matters only for $k=3$. Let $G$ be any graph with minimum degree at least $2$. Proposition~\ref{prop:engine} with
+$e=\max\{2,k\}$ gives the same bounds as in Theorem~\ref{thm:main} for $k\ne3$, and for $k=3$ it gives
+$\sub(G)\le\ceil{\frac23\,\rb{3}(G)}$. The slope $\frac23$ is best possible for connected graphs with minimum degree at least $2$.
+Indeed, coloring one side of $K_{3,3}$ with three colors is valid, and the cyclic covers of $K_{3,3}$ are connected and cubic, with order $6q$, $\rb{3}=3q$ and $\sub=2q$.
+\end{remark}
+
+\begin{remark}\label{rem:set}
+For $k=3$ the theorem fails if a vertex may receive several colors. Label the vertices of $C_{16}$ periodically by
+$\{1,2\},\emptyset,\{3\},\emptyset$. Every vertex with the empty label sees all three colors, and the total number of labels is $12$,
+while $\sub(C_{16})=8>7=\ceil{\frac7{12}\cdot12}$.
+\end{remark}
+
+\section{The smallest counterexamples to the conjecture}
+
+\begin{proof}[Proof of Theorem~\ref{thm:order}]
+Let $G$ be a nontrivial Eulerian graph of order $n$ with $2\sub(G)-1>\rb{3}(G)$. Write $s=\sub(G)$, and take a valid
+$3$-coloring with $c=\rb{3}(G)$ colored vertices, so $c\le2s-2$. Blank vertices have degree at least $4$, the other vertices
+have degree at least $2$, and every set of at most $s-1$ vertices has degree sum at most $n-1$.
+
+We first show that $u\ge s$. If $u\le s-1$, take all $u$ blank vertices and $s-1-u$ colored ones. This is possible because
+$s\le n$ gives $s-1-u\le c$. The degree sum is at least
+$4u+2(s-1-u)=2u+2(s-1)\ge u+c=n$, a contradiction. Hence $u\ge s$. Any $s-1$ blank vertices now give
+\begin{equation}\label{eq:quad}
+  4(s-1)\le n-1 .
+\end{equation}
+
+Since $u\ge s\ge1$, there is a blank vertex. So all three colors occur, $c\ge3$, and $s\ge3$. Suppose that $s=3$. Then
+$c\le4$, and at least two colors are used exactly once. The two vertices with these colors are each adjacent to all $u=n-c\ge n-4$ blank
+vertices. Their degree sum is at least $2(n-4)$ and at most $n-1$, so $n\le7$. But~\eqref{eq:quad} gives
+$n\ge9$, a contradiction. Hence $s\ge4$, and~\eqref{eq:quad} gives $n\ge13$.
+
+For the sharpness we use the graph of Bathula~\cite{Bathula}, with vertices $0,\dots,12$ and edges
+\begin{gather*}
+01,\ 02,\ 03,\ 04,\ 13,\ 15,\ 16,\ 26,\ 28,\ 2\,11,\ 37,\ 3\,12,\ 45,\ 46,\ 48,\\
+57,\ 58,\ 67,\ 79,\ 8\,10,\ 9\,10,\ 9\,11,\ 9\,12,\ 10\,11,\ 10\,12,\ 11\,12 .
+\end{gather*}
+It is connected and $4$-regular, so $\sub=\ceil{13/4}=4$. The color classes $\{4,12\}$, $\{1,10\}$ and $\{2,7\}$ form a
+valid $3$-coloring. Hence $\rb{3}\le6<7=2\sub-1$.
+
+For the last statement take $G=H_q$. Then
+$2\sub(H_q)-1-\rb{3}(H_q)=2\ceil{\frac{7q}2}-1-6q\ge q-1$, which exceeds $D$ for $q\ge D+2$.
+\end{proof}
+
+\section{Formalization}
+
+Theorems~\ref{thm:main} and~\ref{thm:order} have been formalized in Lean~4~\cite{Lean} with the library
+Mathlib~\cite{Mathlib}, using Lean version 4.33.1. The proofs use no axioms beyond the standard \lean{propext}, \lean{Classical.choice} and
+\lean{Quot.sound}. Remarks~\ref{rem:parity} and~\ref{rem:set} are not part of the formalization. In the formal optimality statement the constants
+$\alpha$ and $\beta$ are rational, which implies the statement for real constants.
+The definitions of $\sub$ and of the graph class are those of the AutoGraphForge Lean library. The definition of
+$\rb{k}$ was written for this work and follows the integer program in GraphCalc. The main statements are the following.
+
+\begin{center}
+\begin{tabular}{ll}
+\hline
+Statement & Lean name\\
+\hline
+Theorem~\ref{thm:main}, upper bounds & \lean{Sharp.one_color}, \lean{Sharp.two_colors},\\
+ & \lean{Sharp.three_colors}, \lean{Sharp.many_colors}\\
+Theorem~\ref{thm:main}, optimal slopes & \lean{Sharp.main}\\
+Theorem~\ref{thm:order}, lower bound on the order & \lean{Sharp.counterexample_order}\\
+Theorem~\ref{thm:order}, graph of order 13 & \lean{Sharp.order_thirteen}\\
+Theorem~\ref{thm:order}, unbounded failure & \lean{Sharp.unbounded}\\
+\hline
+\end{tabular}
+\end{center}
+
+The source files are \lean{GraphProofs.lean}, \lean{Upper.lean} and \lean{Optimal.lean}.
+
+\section*{Use of AI tools}
+
+The theorems, the proofs, the Lean code and the text of this draft were produced with substantial use of AI systems (OpenAI's ChatGPT/Codex
+and Anthropic's Claude) under the direction of the author, who takes responsibility for the content.
+
+\begin{thebibliography}{99}
+
+\bibitem{Bathula} A.~Bathula, \emph{graph-refutations}, GitHub repository, file \texttt{code/refutations.csv}, line~52,
+commit \texttt{6a3320c}, 29 November 2026.
+\url{https://github.com/aarushbathula/graph-refutations}
+
+\bibitem{BBGMS} F.~Bonomo, B.~Bre\v{s}ar, L.~N.~Grippo, M.~Milani\v{c} and M.~D.~Safe, Domination parameters with number~2:
+interrelations and algorithmic consequences, \emph{Discrete Appl. Math.} \textbf{235} (2018), 23--50.
+
+\bibitem{BHR} B.~Bre\v{s}ar, M.~A.~Henning and D.~F.~Rall, Rainbow domination in graphs, \emph{Taiwanese J. Math.}
+\textbf{12} (2008), no.~1, 213--225.
+
+\bibitem{CP} Y.~Caro and R.~Pepper, Degree sequence index strategy, arXiv:1210.1805, 2012.
+
+\bibitem{GraphCalc} R.~Davila, \emph{GraphCalc}, version 2.0.0, software, 2026.
+\url{https://github.com/RandyRDavila/GraphCalc}
+
+\bibitem{Davila} R.~Davila, A note on sub-total domination in graphs, arXiv:1701.07811, 2017.
+
+\bibitem{Furuya} M.~Furuya, A note on total domination and 2-rainbow domination in graphs, \emph{Discrete Appl. Math.}
+\textbf{184} (2015), 229--230.
+
+\bibitem{GR} M.~Gentner and D.~Rautenbach, Some comments on the Slater number, \emph{Discrete Math.} \textbf{340} (2017),
+no.~7, 1497--1502.
+
+\bibitem{GLR} D.~G\"oz\"upek, P.~Lange and J.~Raczek, A graph theoretic approach to spatial modeling of post disaster
+shelter camps using rainbow and Roman domination parameters, arXiv:2609.39682, 2026.
+
+\bibitem{Lange} P.~Lange, Complexity, bounds, and exact algorithms for rainbow $k$-domination in regular graphs,
+arXiv:2610.06906, 2026.
+
+\bibitem{Mathlib} The mathlib Community, The Lean mathematical library, in \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified
+Programs and Proofs (CPP 2020)}, 2020, 367--381.
+
+\bibitem{Lean} L.~de~Moura and S.~Ullrich, The Lean 4 theorem prover and programming language, in \emph{Automated Deduction
+-- CADE 28}, Lecture Notes in Comput. Sci. \textbf{12699}, Springer, 2021, 625--635.
+
+\bibitem{AGF} J.~Pastorek, AutoGraphForge: towards automated graph theory discovery, arXiv:2609.03478, 2026.
+Conjecture list at \url{https://github.com/JanPastorek/AutoGraphForge}, revision \texttt{4d1a8af}.
+
+\bibitem{Vajda} A.~Vajda, \emph{maths}, GitHub repository, directory \texttt{autographforge-1957}, 27 November 2026.
+\url{https://github.com/vjdad4m/maths}
+
+\bibitem{Zerovnik} J.~\v{Z}erovnik, On singleton 3-rainbow domination of cylindrical graphs, \emph{Mathematics} \textbf{14}
+(2026), no.~16, 2917.
+
+\end{thebibliography}
+
+\end{document}

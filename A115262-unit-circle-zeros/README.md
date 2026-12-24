@@ -6,5 +6,6 @@ Peter Bala (6 Dec 2026) conjectured that all zeros of the row polynomials of [A1
 
 | File | Contents |
 |---|---|
+| `A115262-proof.pdf` | the proof as a PDF |
 | `proof.md` | statement and proof |
 | `verify_unit_circle.py` | computer check of small cases; needs `sympy` and `mpmath`, about 20 minutes |

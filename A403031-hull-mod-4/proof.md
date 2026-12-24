@@ -40,7 +40,7 @@ So $v(n) = 2 + 2\varepsilon(n) + 4s$ with $\varepsilon(n) = 1$ if $C_n$ has a co
 
 *Proof.*
 1. Every point of $P_n$ has $x+y \ge 2$, with equality only at $(1,1) \in P_n$. So $(1,1)$ is the unique point of $C_n$ minimising $x+y$, hence a corner. In the same way $(n-1,n-1) \in P_n$ (since $(-1)^2 = 1$) uniquely maximises $x+y$. Any other point of $C_n$ on $L_1$ lies strictly between these two points of $C_n$, so it is not a corner.
-2. Any corner on $L_2$ is an endpoint of the segment $C_n \cap L_2$, since an inner point of that segment is between two points of $C_n$. $\sigma$ maps $L_2$ to itself, reversing it, so it swaps the two endpoints; hence they are both corners or neither is. They cannot coincide: then the single point would be $(n/2,n/2) \in L_1$, which is not a corner by part 1.
+2. Any corner on $L_2$ is an endpoint of the segment $C_n \cap L_2$, since an inner point of that segment is between two points of $C_n$. $\sigma$ maps $L_2$ to itself, reversing it, so it swaps the two endpoints; hence, if they are distinct, they are both corners or neither is. If they coincide (this happens, for example, at $n=3$), the single point is fixed by $\sigma$, so it is $(n/2,n/2) \in L_1$, which is not a corner by part 1, and the count is $0$.
 3. A corner $p$ off $L_1 \cup L_2$ is not fixed by $\sigma$ or $\rho$, and not by $\sigma\rho$ (whose only fixed point lies on $L_1$). So its orbit has 4 elements, all corners. ∎
 
 ## 2. When is there a corner on $x+y=n$?

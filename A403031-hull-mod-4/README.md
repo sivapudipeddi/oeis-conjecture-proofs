@@ -22,6 +22,7 @@
 
 | File | Contents |
 |---|---|
+| `A403031-proof.pdf` | the proof as a PDF |
 | `proof.md` | statements and proofs |
 | `dead-ends.md` | routes tried for the every-n version, and why they closed |
 | `hull_check.py` | recomputes the four failures; plain Python |
