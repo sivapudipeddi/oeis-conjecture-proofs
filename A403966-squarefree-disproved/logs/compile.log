@@ -1,0 +1,8 @@
+$ lean --version
+Lean (version 4.33.0, commit 5da8a13c67369827303c441170d2f4051339df4c, Release)
+$ lean --trust=0 -DwarningAsError=true -o A403966.olean A403966.lean
+exit 0
+peak memory: 5257 MB
+$ leanchecker A403966
+exit 0
+3eb9fe0baa55b8f9f0eb8f21b4cb49067131ad48754f30cb2782fc1f7e04b202  A403966.lean

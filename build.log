@@ -1,0 +1,23 @@
+lake build, 24 Dec 2026, Windows 11, Lean 4.33.0, Mathlib v4.33.0 (db584cd6d46c92f209a44c0f1c829460d327499d)
+Linter warnings omitted.
+
+info: lean/Hull.lean:1071:0: 'Hull.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/Hull.lean:1072:0: 'Hull.lemma2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/Hull.lean:1073:0: 'Hull.lemma3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/Hull.lean:1074:0: 'Hull.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/Hull.lean:1075:0: 'Hull.theorem2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/Hull.lean:1076:0: 'Hull.theorem3_step1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/Density.lean:314:0: 'HullDensity.khan_shparlinski_yankov' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/Counterexample294002.lean:91:0: 'certificate' depends on axioms: [propext, Quot.sound, certificate._native.native_decide.ax_1_1]
+info: lean/Counterexample294002.lean:92:0: 'unique_minimum' depends on axioms: [propext, Quot.sound, unique_minimum._native.native_decide.ax_1_1]
+info: lean/Counterexample294002.lean:93:0: 'diagonal_point' does not depend on any axioms
+info: lean/HullArith.lean:279:0: 'HullArith.square_plus_one' depends on axioms: [propext, Quot.sound]
+info: lean/HullArith.lean:280:0: 'HullArith.counterexample_min' depends on axioms: [propext, Quot.sound]
+info: lean/HullArith.lean:281:0: 'HullArith.prime_294001' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/HullArith.lean:282:0: 'HullArith.corner_294002' depends on axioms: [propext, Quot.sound]
+info: lean/Check.lean:13:0: 'A403966.conjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/Check.lean:14:0: 'A403966.cube_not_dvd_a_1589' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/Check.lean:15:0: 'A403966.oeis_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/Check.lean:16:0: 'A403966.a_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2433 jobs).
+exit 0

@@ -1,0 +1,14 @@
+Lean: Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+Mathlib: v4.33.0, commit db584cd6d46c92f209a44c0f1c829460d327499d
+date: Thu Dec 24 07:19:22 UTC 2026
+sha256: 0cbb60feb32ff4847d0dba634d4c135df6357acb3bbc74a8bbe9f2e399b0f899  Hull.lean
+--- lake env lean -o Hull.olean Hull.lean
+'Hull.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hull.lemma2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hull.lemma3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hull.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hull.theorem2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hull.theorem3_step1' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit: 0  seconds: 14
+--- leanchecker Hull
+exit: 0  seconds: 9

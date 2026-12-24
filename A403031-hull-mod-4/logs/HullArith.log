@@ -1,0 +1,9 @@
+lean --version: Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+date: Thu Dec 24 06:43:09 UTC 2026
+sha256: beef7e042eefc742ec8025eaf573c4bffd256ba75e636a0f27197f9c84537b1c  HullArith.lean
+'HullArith.square_plus_one' depends on axioms: [propext, Quot.sound]
+'HullArith.counterexample_min' depends on axioms: [propext, Quot.sound]
+'HullArith.prime_294001' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HullArith.corner_294002' depends on axioms: [propext, Quot.sound]
+exit: 0
+seconds: 12
