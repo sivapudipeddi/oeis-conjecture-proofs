@@ -1,0 +1,83 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{oeisnote}
+\RequirePackage[a4paper,margin=2.4cm,top=2.3cm,bottom=2.5cm]{geometry}
+\RequirePackage{amsmath,amssymb,amsthm,mathtools}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\setsansfont{Inter}[Scale=0.92]
+\setmonofont{DejaVu Sans Mono}[Scale=0.80]
+\RequirePackage{microtype}
+\RequirePackage{xcolor}
+\definecolor{nblue}{HTML}{1F4FBF}
+\definecolor{nred}{HTML}{D62728}
+\definecolor{ngreen}{HTML}{2A9D3A}
+\definecolor{norange}{HTML}{E8710A}
+\definecolor{npurple}{HTML}{7B3FB0}
+\definecolor{ngray}{HTML}{555555}
+\RequirePackage{graphicx}
+\RequirePackage{booktabs,tabularx,array}
+\RequirePackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\RequirePackage[most,minted]{tcolorbox}
+\setminted{fontsize=\footnotesize,breaklines,breakanywhere=false,autogobble}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,fit}
+\RequirePackage{titlesec}
+\titleformat{\section}{\sffamily\large\bfseries\color{nblue}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{nblue}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\RequirePackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\sffamily\footnotesize\color{ngray}\thepage}
+\fancyfoot[L]{\sffamily\footnotesize\color{ngray}\@shorttitle}
+\fancyfoot[R]{\sffamily\footnotesize\color{ngray}26 December 2026}
+\newcommand{\shorttitle}[1]{\gdef\@shorttitle{#1}}
+\RequirePackage[colorlinks=true,linkcolor=nblue,urlcolor=nblue,citecolor=nblue]{hyperref}
+\RequirePackage{url}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+% ---------- boxes ----------
+\newtcolorbox{conjbox}[1][]{enhanced,breakable,colback=white,colframe=norange,boxrule=1pt,arc=2pt,
+  fonttitle=\sffamily\bfseries,coltitle=white,colbacktitle=norange,title={#1},left=7pt,right=7pt,top=5pt,bottom=5pt}
+\newtcolorbox{thmbox}[1][]{enhanced,breakable,colback=white,colframe=nblue,boxrule=1pt,arc=2pt,
+  fonttitle=\sffamily\bfseries,coltitle=white,colbacktitle=nblue,title={#1},left=7pt,right=7pt,top=5pt,bottom=5pt}
+\newtcolorbox{checkbox}[1][]{enhanced,breakable,colback=white,colframe=ngreen,boxrule=1pt,arc=2pt,
+  fonttitle=\sffamily\bfseries,coltitle=white,colbacktitle=ngreen,title={#1},left=7pt,right=7pt,top=5pt,bottom=5pt}
+\newtcolorbox{notebox}[1][]{enhanced,breakable,colback=white,colframe=npurple,boxrule=0.8pt,arc=2pt,
+  fonttitle=\sffamily\bfseries,coltitle=white,colbacktitle=npurple,title={#1},left=7pt,right=7pt,top=5pt,bottom=5pt}
+\newtcblisting{leancode}[1][]{enhanced,breakable,listing only,colback=white,colframe=ngray,boxrule=0.6pt,arc=2pt,
+  left=4pt,right=4pt,top=2pt,bottom=2pt,minted language=lean4,minted options={fontsize=\footnotesize,breaklines,autogobble},#1}
+\newtcblisting{pycode}[1]{enhanced,breakable,listing only,colback=white,colframe=ngray,boxrule=0.6pt,arc=2pt,
+  left=4pt,right=4pt,top=2pt,bottom=2pt,minted language=#1,minted options={fontsize=\footnotesize,breaklines,autogobble}}
+% ---------- theorem styles ----------
+\newtheoremstyle{plainnote}{6pt}{6pt}{\itshape}{}{\sffamily\bfseries}{.}{0.5em}{}
+\theoremstyle{plainnote}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{remark}{Remark}
+\renewcommand{\qedsymbol}{\textcolor{nblue}{$\blacksquare$}}
+% ---------- title block ----------
+\newcommand{\notetitle}[3]{%
+  \begin{center}
+  {\sffamily\small\color{ngray}#1\par}\vspace{6pt}
+  {\sffamily\LARGE\bfseries\color{nblue}#2\par}\vspace{6pt}
+  {\large #3\par}\vspace{8pt}
+  {\sffamily\small Siva Soumitri Pudipeddi \quad with Claude (Anthropic)\par}
+  {\sffamily\footnotesize\color{ngray}sivasoumitri79@gmail.com \quad·\quad \href{https://github.com/sivapudipeddi/oeis-conjecture-proofs}{github.com/sivapudipeddi/oeis-conjecture-proofs}\par}
+  \end{center}\vspace{2pt}}
+% flowchart styles
+\tikzset{fbox/.style={draw=nblue,line width=0.9pt,rounded corners=3pt,fill=white,align=center,inner sep=5pt,font=\small,text width=#1},
+  fbox/.default=4.2cm,
+  gbox/.style={fbox=#1,draw=ngreen},gbox/.default=4.2cm,
+  obox/.style={fbox=#1,draw=norange},obox/.default=4.2cm,
+  rbox/.style={fbox=#1,draw=nred},rbox/.default=4.2cm,
+  pbox/.style={fbox=#1,draw=npurple},pbox/.default=4.2cm,
+  arr/.style={-{Stealth[length=6pt]},line width=0.9pt,color=black}}
+\endinput

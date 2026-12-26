@@ -15,6 +15,7 @@ where $k\#$ is the primorial and $B_k(x)$ is the $k$-th Bernoulli polynomial. Th
 | `A403966-proof.pdf` | the proof as a PDF |
 | `proof.md` | The claim, why it is true, and how to check it |
 | `check_a403966.py` | Independent check in plain Python, exact fractions |
+| `a403966_indep.py` | Second check using SymPy's Bernoulli numbers; also scans every n <= 1590 for p^2 with p < 10^5 |
 | `../lean/A403966.lean` | The Lean 4 proof |
 | `../lean/Check.lean` | Prints the final statements, the definitions and the axioms used |
 | `logs/` | Output of the original two Lean runs |

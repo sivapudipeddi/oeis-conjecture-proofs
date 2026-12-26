@@ -1,0 +1,45 @@
+\documentclass[11pt]{article}
+\usepackage{oeisnote}
+\shorttitle{Three OEIS conjectures, settled with machine-checked proofs}
+\fancyfoot[C]{}
+\begin{document}
+\thispagestyle{empty}
+\vspace*{0.2cm}
+\begin{center}
+{\sffamily\small\color{ngray} On-Line Encyclopedia of Integer Sequences (OEIS)\par}
+\vspace{10pt}
+{\sffamily\Huge\bfseries\color{nblue} Three OEIS conjectures,\\[4pt] settled\par}
+\vspace{10pt}
+{\Large with proofs checked by the Lean~4 kernel\par}
+\vspace{18pt}
+{\sffamily\large Siva Soumitri Pudipeddi \quad with Claude (Anthropic)\par}
+\vspace{4pt}
+{\sffamily\small\color{ngray} sivasoumitri79@gmail.com \quad·\quad \href{https://github.com/sivapudipeddi/oeis-conjecture-proofs}{github.com/sivapudipeddi/oeis-conjecture-proofs}\par}
+\vspace{4pt}
+{\sffamily\small\color{ngray} 26 December 2026\par}
+\end{center}
+\vspace{8pt}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\leavevmode\sffamily\bfseries\color{nblue}}p{1.9cm} X >{\centering\arraybackslash}p{2.9cm} >{\centering\arraybackslash}p{1.6cm}@{}}
+\toprule
+\normalfont\sffamily\bfseries Entry & \sffamily\bfseries Conjecture (who posted it) & \sffamily\bfseries Result & \sffamily\bfseries Lean \\ \midrule
+A403966 & $a(n)=n\#\sum_{k<n}k\#\,B_k(1)$ is squarefree for $n\ge7$ \newline {\small\color{ngray}Peter Luschny, 20 Dec 2026} & \textcolor{nred}{\textbf{False}}\newline {\small $1709^2$ divides $a(1589)$} & \textcolor{ngreen}{\textbf{checked}} \\ \addlinespace[2pt]
+A403031\newline A403033 & For almost all $n$, the hull of $xy\equiv1\pmod n$ has $v(n)\equiv2(\tau(n-1)-1)\pmod4$ corners \newline {\small\color{ngray}Khan, Shparlinski, Yankov (2008); quoted by Paolo Xausa, Dec 2026} & \textcolor{ngreen}{\textbf{True}}\newline {\small and false for every $n$: $n=294002$} & \textcolor{ngreen}{\textbf{checked}} \\ \addlinespace[2pt]
+A115262 & All zeros of the row polynomials lie on the unit circle \newline {\small\color{ngray}Peter Bala, 6 Dec 2026} & \textcolor{ngreen}{\textbf{True}}\newline {\small for every $n$} & \textcolor{ngreen}{\textbf{checked}} \\ \bottomrule
+\end{tabularx}
+\end{center}
+
+\vspace{2pt}
+\begin{notebox}[What ``checked'' means]
+Each headline statement is proved in Lean~4 with the Mathlib library, starting from the OEIS definition of the sequence, with no \texttt{sorry}, no \texttt{native\_decide}, and only Lean's three standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). All files were rebuilt from source and re-checked on 26 December 2026 (Lean 4.33.0, Mathlib v4.33.0). The one judgement a reader must still make is that the Lean definitions say what the OEIS entries say; they are printed in each note for that purpose.
+\end{notebox}
+
+\begin{notebox}[How this work was done]
+The proofs, the searches and the Lean files were produced with the AI system Claude (Anthropic), working for Siva Pudipeddi. Earlier work was searched on 26 December 2026 (OEIS, GitHub, the Left to Solve repository, Google DeepMind's \emph{formal-conjectures}, the cited papers, the web) and none was found for these statements. No mathematician has reviewed these notes yet; corrections are very welcome.
+\end{notebox}
+
+\vspace{6pt}
+{\sffamily\small\color{ngray} Contents: \ 1.~A403966 \quad 2.~A403031 / A403033 \quad 3.~A115262. Each note is self-contained.\par}
+\end{document}

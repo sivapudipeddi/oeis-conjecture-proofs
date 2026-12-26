@@ -1,6 +1,6 @@
 # Proof of Peter Bala's unit-circle conjectures in OEIS A115262 and A003991
 
-*24 December 2026. Proof on paper, with a computer check of small cases (`verify_unit_circle.py`). Not peer reviewed and not formalized in Lean.*
+*24 December 2026. Proof on paper, with a computer check of small cases (`verify_unit_circle.py`). Not peer reviewed. Update, 26 December 2026: Conjecture 1 is now proved in Lean, by a shorter route; see `../lean/A115262.lean` and `A115262-proof.pdf`.*
 
 OEIS = On-Line Encyclopedia of Integer Sequences.
 

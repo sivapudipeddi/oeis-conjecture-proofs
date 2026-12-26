@@ -1,0 +1,139 @@
+\documentclass[11pt]{article}
+\usepackage{oeisnote}
+\shorttitle{OEIS A403966: the squarefree conjecture is false}
+\begin{document}
+
+\notetitle{On-Line Encyclopedia of Integer Sequences · A403966}
+{The squarefree conjecture in A403966 is false}
+{$1709^2$ divides $a(1589)$: a counterexample checked by the Lean~4 kernel}
+
+\begin{conjbox}[The conjecture (Peter Luschny, 20 December 2026)]
+OEIS A403966 is $a(n) = n\#\displaystyle\sum_{k=0}^{n-1} k\#\,B_k(1)$, where $k\#$ is the primorial and $B_k(x)$ is the $k$-th Bernoulli polynomial. The entry states:
+\begin{center}\itshape ``Conjecture: a(n) is squarefree (n $>$= 7).''\end{center}
+\end{conjbox}
+
+\begin{thmbox}[The result]
+The conjecture is \textbf{false}. The number $1709$ is prime, and
+\[
+a(1589) \equiv 276\cdot 1709^2 \pmod{1709^3},
+\qquad\text{so}\qquad 1709^2 \mid a(1589) \ \text{ and } \ 1709^3 \nmid a(1589).
+\]
+Also $a(1590)=a(1589)$, so $n=1590$ is a counterexample too.
+\end{thmbox}
+
+\begin{checkbox}[How it is checked]
+\begin{itemize}[leftmargin=1.2em]
+\item \textbf{Machine-checked proof.} The statement $\neg\,\forall n\ge 7,\ \mathrm{Squarefree}(a(n))$ is proved in Lean~4 with Mathlib, from Mathlib's own definitions of the primorial and the Bernoulli polynomials. There is no \texttt{sorry} and no \texttt{native\_decide}; the proof uses only Lean's three standard axioms.
+\item \textbf{Two independent programs} (exact arithmetic, different Bernoulli-number algorithms) give the same residue, $a(1589)\bmod 1709^3 = 806107956 = 276\cdot1709^2$.
+\end{itemize}
+\end{checkbox}
+
+\section{The sequence}
+
+\begin{itemize}[leftmargin=1.2em]
+\item $k\#$ is the \emph{primorial}: the product of all primes $p\le k$, with $0\#=1\#=1$ (OEIS A034386). For example $10\#=2\cdot3\cdot5\cdot7=210$.
+\item $B_k(1)$ is the Bernoulli number $B_k$ with the convention $B_1=+\tfrac12$: $B_0=1,\ B_1=\tfrac12,\ B_2=\tfrac16,\ B_3=0,\ B_4=-\tfrac1{30},\dots$ \ For odd $k>1$, $B_k=0$.
+\item First terms ($n=0,1,2,\dots$): $0,\ 1,\ 3,\ 11,\ 11,\ 49,\ 49,\ 493,\ 493,\ -977,\ -977,\ 26003,\ 26003,\ \dots$
+\item \emph{Squarefree} means that no prime $p$ has $p^2\mid a(n)$. The values $a(1),\dots,a(12)$ above are all squarefree, which is what suggested the conjecture.
+\end{itemize}
+
+$a(1589)$ is an integer with about $4{,}468$ decimal digits. The counterexample says that the prime $1709$ divides it exactly twice.
+
+\section{Why it is true: the proof in six steps}
+
+\begin{center}
+\begin{tikzpicture}[node distance=5mm and 6mm]
+\node[fbox=4.6cm] (a) {\textbf{1.} $a(n)$ is an integer\\ \footnotesize(von Staudt--Clausen)};
+\node[fbox=4.6cm, right=of a] (b) {\textbf{2.} No denominator is divisible by $1709$, so we may work modulo $1709^3$};
+\node[fbox=4.6cm, below=of b] (c) {\textbf{3.} Only even $k$ matter; put $h_j=B_{2j}/(2j)!$ and use a recurrence for $h_j$};
+\node[fbox=4.6cm, left=of c] (d) {\textbf{4.} Compute $h_0,\dots,h_{794}$ modulo $1709^3$ (795 residues)};
+\node[obox=4.6cm, below=of d] (e) {\textbf{5.} Add up: $a(1589)\equiv 276\cdot1709^2$};
+\node[rbox=4.6cm, right=of e] (f) {\textbf{6.} $1709\nmid276$, so $1709^2\,\|\,a(1589)$: \textbf{not squarefree}};
+\draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d); \draw[arr] (d)--(e); \draw[arr] (e)--(f);
+\end{tikzpicture}
+\end{center}
+
+\paragraph{Step 1: $a(n)$ is an integer.} By the von Staudt--Clausen theorem, the denominator of $B_k$ is the product of the primes $q$ with $(q-1)\mid k$. Each such $q$ is at most $k+1\le n$ when $k<n$, and it appears only once. So $n\#$ cancels every denominator of $k\#\,B_k(1)$, and $a(n)\in\mathbb{Z}$.
+
+\paragraph{Step 2: working modulo $1709^3$.} For $n=1589$ every prime in a denominator is at most $1589<1709$. So every term of the sum is a fraction whose denominator is coprime to $1709$, and the whole computation can be done in the ring $\mathbb{Z}/1709^3\mathbb{Z}$, where such fractions make sense.
+
+\paragraph{Step 3: a recurrence.} Since $B_k=0$ for odd $k>1$, only $k=1$ and even $k=2j$ contribute. Put $h_j=B_{2j}/(2j)!$, so $h_0=1$, $h_1=\tfrac1{12}$, $h_2=-\tfrac1{720}$. Since $\sum_j h_j x^{2j}=\tfrac{x}{2}\coth\tfrac{x}{2}$, multiplying by $\tfrac{\sinh x}{x}=\sum_i \tfrac{x^{2i}}{(2i+1)!}$ gives $\tfrac12\coth\tfrac{x}{2}\,\sinh x=\cosh^2\tfrac{x}{2}=\tfrac12(1+\cosh x)$. Comparing the coefficients of $x^{2t}$ gives, for every $t\ge1$,
+\[
+\sum_{j=0}^{t}\frac{h_j}{(2(t-j)+1)!}=\frac{1}{2\,(2t)!}.
+\]
+For example, $t=1$: $\tfrac16+\tfrac1{12}=\tfrac14$. The recurrence determines $h_1,h_2,\dots$ one after another, and every factorial in it is coprime to $1709$ while $2t\le1588$.
+
+\paragraph{Step 4: the residues.} Running the recurrence modulo $1709^3$ gives the residues of $h_0,\dots,h_{794}$.
+
+\paragraph{Step 5: the sum.} With the $k=1$ term $1\#\cdot B_1=\tfrac12$,
+\[
+a(1589)=1589\#\left(\tfrac12+\sum_{j=0}^{794}(2j)\#\,(2j)!\,h_j\right)\equiv 276\cdot1709^2=806107956\pmod{1709^3}.
+\]
+
+\paragraph{Step 6: the conclusion.} $1709^3\mid a(1589)-276\cdot1709^2$, so $1709^2\mid a(1589)$; and since $1709\nmid 276$, $1709^3\nmid a(1589)$. Finally, $a(1590)=a(1589)$: the new term has $B_{1589}(1)=0$ ($1589$ is odd), and $1590\#=1589\#$ ($1590$ is not prime). \qed
+
+\section{Check it yourself in one minute}
+
+\begin{pycode}{text}
+\\ PARI/GP, straight from the definition
+prim(n) = my(r=1); forprime(q=2, n, r*=q); r
+a(n) = prim(n) * sum(k=0, n-1, prim(k) * if(k==1, 1/2, bernfrac(k)))
+a(1589) % 1709^2          \\ 0
+a(1589) % 1709^3          \\ 806107956  (= 276 * 1709^2)
+valuation(a(1589), 1709)  \\ 2
+\end{pycode}
+The folder also has \texttt{check\_a403966.py} (plain Python~3, exact fractions, under a second) and \texttt{a403966\_indep.py} (uses SymPy's Bernoulli numbers instead, about 45 seconds). Both print the same residue.
+
+\section{The machine-checked proof (Lean 4)}
+
+The file \texttt{lean/A403966.lean} defines the sequence exactly as the OEIS does, using Mathlib's \texttt{primorial} and \texttt{Polynomial.bernoulli}:
+\begin{leancode}
+noncomputable def aRat (n : ℕ) : ℚ :=
+  (primorial n : ℚ) * ∑ k ∈ range n, (primorial k : ℚ) * (Polynomial.bernoulli k).eval 1
+noncomputable def a (n : ℕ) : ℤ := (aRat n).num
+\end{leancode}
+and proves, among others:
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily}l X@{}}
+\toprule
+\normalfont\bfseries Lean theorem & \bfseries What it says \\ \midrule
+a\_cast & $a(n)$ really is the formula: \texttt{aRat n} is an integer for every $n$. \\
+oeis\_data & $a(0),\dots,a(25)$ are exactly the 26 terms listed in the OEIS entry. \\
+prime\_1709 & $1709$ is prime. \\
+a\_1589\_mod & $1709^3 \mid a(1589)-276\cdot1709^2$. \\
+sq\_dvd\_a\_1589 & $1709^2\mid a(1589)$. \\
+cube\_not\_dvd\_a\_1589 & $1709^3\nmid a(1589)$. \\
+conjecture\_false & \texttt{¬ ∀ n : ℕ, 7 ≤ n → Squarefree (a n)}. \\
+sq\_dvd\_a\_1590 & $1709^2\mid a(1590)$. \\ \bottomrule
+\end{tabularx}
+\end{center}
+
+The 795 residues of Step~4 are stored in the file, and Lean's kernel checks each one against the recurrence by \texttt{decide +kernel}; the recurrence itself is proved from Mathlib's definition of the Bernoulli numbers.
+
+\begin{checkbox}[Re-checked on 26 December 2026]
+Lean 4.33.0 and Mathlib v4.33.0 (commit \texttt{db584cd6}), built from source on Linux. Lean's independent checker \texttt{leanchecker} also replays every declaration without error. The file compiles with no errors, and
+\texttt{\#print axioms A403966.conjecture\_false} reports only \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}.
+\end{checkbox}
+
+\section{Is 1589 the smallest counterexample?}
+
+Probably, but this part is a computer search, not a proof. For every $n$ with $7\le n\le1590$:
+\begin{itemize}[leftmargin=1.2em]
+\item a search over all primes $p<10^7$ (24 December) found $p^2\mid a(n)$ only for $n=1589,1590$ with $p=1709$;
+\item an independent re-run over all primes $p<10^5$ (26 December, different code) found the same two cases and nothing else.
+\end{itemize}
+A smaller counterexample would need the square of a prime larger than $10^7$ to divide some $a(n)$ with $n<1589$.
+
+\section{Earlier work}
+
+Searched on 26 December 2026, with no earlier counterexample found: the OEIS entry itself (no comment says the conjecture is settled); GitHub code search; the Left to Solve repository of AI-assisted solutions (\texttt{lefttosolve2/open-math-agents}, 58{,}736 statements, state of 26 December); Google DeepMind's \texttt{formal-conjectures} (state of 25 December); and web search. We could not search pending OEIS edits, the SeqFan archive or MathOverflow.
+
+\section{About this note}
+
+The counterexample was found and the Lean proof was written with the AI system Claude (Anthropic), working for Siva Pudipeddi, who brings it to the attention of the conjecture's author. Every claim above, except the search over primes $p<10^7$, is checked by the Lean kernel or by the programs in the repository. No mathematician has reviewed this note yet; corrections are very welcome.
+
+\medskip
+{\small\textbf{Files:} \url{https://github.com/sivapudipeddi/oeis-conjecture-proofs} (folder \texttt{A403966-squarefree-disproved} and \texttt{lean/A403966.lean}).\par}
+
+\end{document}

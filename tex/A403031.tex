@@ -1,0 +1,178 @@
+\documentclass[11pt]{article}
+\usepackage{oeisnote}
+\shorttitle{OEIS A403031 / A403033: hull corners modulo 4}
+\begin{document}
+
+\notetitle{On-Line Encyclopedia of Integer Sequences · A403031 and A403033}
+{Corners of the modular-inversion hull, modulo 4}
+{The Khan--Shparlinski--Yankov conjecture holds for almost all $n$,\\ and the ``every $n$'' version fails first at $n=294002$}
+
+\begin{conjbox}[The conjecture (Khan, Shparlinski and Yankov, 2008)]
+Let $v(n)$ be the number of corners (vertices) of the convex hull $C_n$ of the points $(x,y)$ with $1\le x,y\le n-1$ and $xy\equiv1\pmod n$ (OEIS A403031), and let $\tau$ count divisors.
+\begin{center}\itshape For almost all $n$, \ $v(n)\equiv 2\,(\tau(n-1)-1)\pmod 4$.\end{center}
+M.~R.~Khan, I.~E.~Shparlinski, C.~L.~Yankov, \emph{Experimental Math.}\ 17 (2008), Conjecture~5.4 (arXiv:0711.4100, Conjecture~18). Paolo Xausa quotes it in A403031 and A403033 (December 2026). The paper adds that in the authors' data the difference $v(n)-2(\tau(n-1)-1)$ was \emph{always} a multiple of~4.
+\end{conjbox}
+
+\begin{thmbox}[The results]
+\begin{enumerate}[leftmargin=1.4em]
+\item \textbf{The conjecture is true.} The $n$ at which the congruence fails form a set of natural density~$0$.
+\item \textbf{The ``every $n$'' version is false.} At $n=294002$: $n-1=294001$ is prime, so $2(\tau(n-1)-1)=2$, but $v(n)=20$. The difference is $18\not\equiv0\pmod4$. This is the smallest $n\ge3$ where the congruence fails.
+\item \textbf{An exact rule} for when the congruence holds (Theorem~\ref{thm:rule}).
+\end{enumerate}
+\end{thmbox}
+
+\begin{checkbox}[How it is checked]
+Results 1 and 2 and the exact rule are proved in Lean~4 with Mathlib (files \texttt{lean/Hull.lean} and \texttt{lean/Density.lean}), from the definition ``number of extreme points of the convex hull''. There is no \texttt{sorry} and no \texttt{native\_decide}. That $294002$ is the \emph{smallest} failure is a computer search, done with two independent programs (all $n\le3\cdot10^6$).
+\end{checkbox}
+
+\section{The picture}
+
+Write $P_n$ for the set of points, $C_n$ for its convex hull and $v(n)$ for the number of corners of $C_n$.
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.44\linewidth]{figs/hull42.pdf}\hspace{0.05\linewidth}
+\includegraphics[width=0.44\linewidth]{figs/hull50.pdf}
+\end{figure}
+(See the two pictures at the top of the next page.) Two symmetries drive everything. Swapping the coordinates, $\sigma(x,y)=(y,x)$, keeps $P_n$, since $yx=xy$. Reflecting in the line $x+y=n$, $\rho(x,y)=(n-y,\,n-x)$, also keeps $P_n$, since $(n-y)(n-x)\equiv xy$. At $n=42$ the 6 corners avoid the line $x+y=n$ (orange); at $n=50$ two of the 8 corners lie on it (purple). As the next sections show, that is exactly what decides $v(n)\bmod 4$.
+
+\section{Why the answer is decided on one line}
+
+\begin{center}
+\begin{tikzpicture}[node distance=5mm and 7mm]
+\node[fbox=4.4cm] (a) {Symmetries $\sigma$ and $\rho$ map corners to corners};
+\node[fbox=4.4cm, right=of a] (b) {Corners come in groups of 4, except on $y=x$ and on $x+y=n$ \footnotesize(Lemma~\ref{lem:four})};
+\node[fbox=4.4cm, right=of b] (c) {$v(n)\equiv 2+2\varepsilon(n)\pmod 4$, \ $\varepsilon(n)=1$ iff a corner lies on $x+y=n$};
+\node[pbox=4.4cm, below=of c] (d) {$\varepsilon(n)=1$ iff the minimum of $x+z$ with $xz\equiv-1$ is reached at one point only \footnotesize(Lemma~\ref{lem:line})};
+\node[gbox=4.4cm, left=of d] (e) {If $-1$ is not a square mod $n$: $\varepsilon(n)=0$ and $n-1$ is not a square, so the congruence holds};
+\node[gbox=4.4cm, left=of e] (f) {Those $n$ have density $0$ in the complement: \textbf{conjecture proved}};
+\node[rbox=4.4cm, below=of d] (g) {$n=294002$: $\varepsilon=1$ but $n-1$ is prime, not a square: \textbf{the every-$n$ version fails}};
+\draw[arr](a)--(b); \draw[arr](b)--(c); \draw[arr](c)--(d); \draw[arr](d)--(e); \draw[arr](e)--(f); \draw[arr](d)--(g);
+\end{tikzpicture}
+\end{center}
+
+\begin{lemma}[corners come in fours]\label{lem:four}
+Let $n\ge3$. The only corners of $C_n$ on the line $y=x$ are $(1,1)$ and $(n-1,n-1)$. The line $x+y=n$ carries $0$ or $2$ corners. Every other corner lies in an orbit of exactly $4$ corners under $\{1,\sigma,\rho,\sigma\rho\}$. Hence
+\[
+v(n)=2+2\varepsilon(n)+4s\quad\text{for some } s\ge0,\qquad \varepsilon(n)=\begin{cases}1&\text{if a corner lies on }x+y=n,\\0&\text{if not.}\end{cases}
+\]
+\end{lemma}
+\begin{proof}
+$\sigma$ and $\rho$ map $P_n$ onto itself, so they map $C_n$ onto itself and corners to corners.
+(i) Every point of $P_n$ has $x+y\ge2$, with equality only at $(1,1)$, so $(1,1)$ is the unique point of $C_n$ minimising $x+y$, hence a corner. Likewise $(n-1,n-1)\in P_n$ (as $(-1)^2=1$) uniquely maximises $x+y$. Any other point of $C_n$ on $y=x$ lies strictly between these two, so it is not a corner.
+(ii) A corner on $x+y=n$ must be an endpoint of the segment $C_n\cap\{x+y=n\}$. The map $\sigma$ reverses that segment, so it swaps the two endpoints: they are both corners or neither is. If the segment is a single point, that point is fixed by $\sigma$, so it lies on $y=x$, and by (i) it is not a corner.
+(iii) A corner off both lines is not fixed by $\sigma$, by $\rho$, or by $\sigma\rho(x,y)=(n-x,n-y)$, whose only fixed point $(n/2,n/2)$ lies on $y=x$. So its orbit has 4 elements, all corners.
+\end{proof}
+
+Now write $z=n-y$. The condition $xy\equiv1$ becomes $xz\equiv-1$, and $y-x=n-(x+z)$. Put
+\[
+Q_n=\{(x,z):1\le x,z\le n-1,\ xz\equiv-1\pmod n\},\qquad m(n)=\min_{(x,z)\in Q_n}(x+z).
+\]
+
+\begin{lemma}[the one line that matters]\label{lem:line}
+$C_n$ has a corner on $x+y=n$ if and only if $m(n)$ is reached at exactly one point of $Q_n$. That point is then $(a,a)$ with $a^2\equiv-1\pmod n$, and the corner is $(a,\,n-a)$.
+\end{lemma}
+\begin{proof}
+Let $w(x,y)=y-x$ and $M=\max_{C_n}w=n-m(n)$. The reflection $\rho$ keeps $w$. The face $F=\{p\in C_n: w(p)=M\}$ satisfies $\rho(F)=F$.
+If $M$ is reached at a single point $p$ of $P_n$, then $F=\{p\}$, so $\rho(p)=p$: the point $p$ is a corner on the line. Conversely, a corner $c$ on the line is an endpoint of $C_n\cap\{x+y=n\}$; on that segment $w$ runs over $[-M,M]$, so after applying $\sigma$ we may assume $w(c)=M$, i.e.\ $c\in F$. If $F$ were an edge, $\rho$ would swap its two ends and its only point on the line would be its midpoint, which is not a corner. So $F=\{c\}$. Finally $(a,n-a)\in P_n$ means $a(n-a)\equiv1$, i.e.\ $a^2\equiv-1$.
+\end{proof}
+
+\section{The exact rule and the proof of the conjecture}
+
+$\tau(n-1)$ is odd exactly when $n-1$ is a perfect square, so $2(\tau(n-1)-1)\equiv0\pmod4$ if $n-1$ is a square and $\equiv2$ if not. Comparing with Lemma~\ref{lem:four}:
+
+\begin{theorem}[exact rule]\label{thm:rule}
+For $n\ge3$, $v(n)\equiv2(\tau(n-1)-1)\pmod4$ holds if and only if
+\[
+\big(m(n)\text{ is reached at exactly one point of }Q_n\big)\iff\big(n-1\text{ is a perfect square}\big).
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:square}
+If $n=k^2+1$ with $k\ge2$, the congruence holds.
+\end{theorem}
+\begin{proof}
+$(k,k)\in Q_n$. Any $(x,z)\in Q_n$ has $xz\equiv-1$ and $xz>0$, so $xz\ge n-1=k^2$ and $x+z\ge2\sqrt{xz}\ge2k$, with equality only at $x=z=k$. So the minimum is unique and $n-1$ is a square: both sides of Theorem~\ref{thm:rule} are true.
+\end{proof}
+
+\begin{theorem}[the Khan--Shparlinski--Yankov conjecture]
+The congruence $v(n)\equiv2(\tau(n-1)-1)\pmod4$ holds for all $n$ outside a set of natural density $0$.
+\end{theorem}
+\begin{proof}
+Let $E$ be the set of $n$ for which $-1$ is a square modulo $n$. If $n\notin E$, Lemma~\ref{lem:line} rules out a corner on $x+y=n$ (it would need $a^2\equiv-1$), and $n-1$ is not a square (as $k^2=n-1$ would give $k^2\equiv-1$). Both sides of Theorem~\ref{thm:rule} are false, so the congruence holds.
+It remains to see that $E$ has density $0$. If $n\in E$, no prime $p\equiv3\pmod4$ divides $n$. For a finite set $S$ of such primes, the integers divisible by none of them have density $\prod_{p\in S}(1-1/p)$, and since $\sum_{p\equiv3\,(4)}1/p=\infty$ this product can be made as small as we like. (Landau: $\#\{n\le X:n\in E\}\sim cX/\sqrt{\log X}$.)
+\end{proof}
+
+\section{The every-$n$ version is false: \texorpdfstring{$n=294002$}{n = 294002}}
+
+\begin{thmbox}[The counterexample]
+$n=294002=2\cdot29\cdot37\cdot137$. Here $n-1=294001$ is prime, so $2(\tau(n-1)-1)=2$, while $v(n)=20$:
+\[
+v(294002)-2\big(\tau(294001)-1\big)=18\not\equiv0\pmod4 .
+\]
+So A403033 has $a(294002)=18$, the first term that is not a multiple of~4.
+\end{thmbox}
+
+\begin{minipage}[t]{0.5\linewidth}\vspace{0pt}
+\includegraphics[width=\linewidth]{figs/hull294002.pdf}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}\vspace{4pt}
+\textbf{Why it happens.} $a=1955$ satisfies $1955^2+1=3822026=13n$, so $(1955,1955)\in Q_n$ with sum $3910$. It is the \emph{only} point of $Q_n$ with $x+z=3910$, and the next smallest sum is $4090$. By Lemma~\ref{lem:line}, the corners $(292047,1955)$ and $(1955,292047)$ lie on the line $x+y=n$. So $\varepsilon(n)=1$ although $n-1$ is not a square.
+
+\smallskip
+\textbf{The 20 corners}, counter-clockwise from $(1,1)$:\\[2pt]
+{\small $(1,1)$, $(98001,3)$, $(248771,13)$, $(278925,39)$, $(290095,301)$, \textcolor{npurple}{$(292047,1955)$}, $(293701,3907)$, $(293963,15077)$, $(293989,45231)$, $(293999,196001)$, $(294001,294001)$, and the mirror images of the nine middle ones in $y=x$.}
+\end{minipage}
+
+\medskip
+\textbf{Smallest, and the next three.} Two independent searches agree. (i) The hull itself was computed for every $n\le20000$, and for every $n\le294002$ with $-1$ a square mod $n$ (for the other $n$ the congruence holds by the proof above). (ii) A separate program (\texttt{first\_failure.c}) applies the exact rule of Theorem~\ref{thm:rule}, which is proved in Lean, to every $n\le3\cdot10^6$. Both find that the congruence fails exactly at $n=294002$, $1284890$, $1973402$ and $2014130$; recomputing these four hulls gives differences $18,30,22,22$. In all four, the diagonal point has $a^2+1=13n$ ($a=1955,4087,5065,5117$).
+
+\textbf{When can it fail?} If $n$ is odd and the diagonal point $(a,a)$ has $a$ odd, the point $\big(\tfrac{a+1}{2},a-1\big)\in Q_n$ has a smaller sum, so $(a,a)$ cannot be the unique minimum. More generally, if $\delta\ne0$, $|\delta|<a$, $\gcd(1+\delta^2,n)=1$ and $(1+\delta^2)\mid(a-\delta)$, then $\big(\tfrac{a-\delta}{1+\delta^2},\,a+\delta\big)\in Q_n$ beats $(a,a)$. These cover, for example, every case $a^2+1=jn$ with $5\mid j$ and $5\nmid n$, but not $j=13$, which is where all failures found so far live.
+
+\section{The machine-checked proof (Lean 4)}
+
+The definitions follow the OEIS words literally (\texttt{lean/Hull.lean}):
+\begin{leancode}
+def P (n : ℕ) : Set (ℝ × ℝ) :=
+  {p | ∃ x y : ℕ, 1 ≤ x ∧ x ≤ n - 1 ∧ 1 ≤ y ∧ y ≤ n - 1 ∧ x * y % n = 1 ∧
+    p = ((x : ℝ), (y : ℝ))}
+abbrev C (n : ℕ) : Set (ℝ × ℝ) := convexHull ℝ (P n)
+abbrev V (n : ℕ) : Set (ℝ × ℝ) := (C n).extremePoints ℝ
+noncomputable def v (n : ℕ) : ℕ := (V n).ncard
+def numDiv (m : ℕ) : ℕ := m.divisors.card
+\end{leancode}
+The two headline theorems:
+\begin{leancode}
+theorem Hull.counterexample :
+    ¬ (v 294002 ≡ 2 * (numDiv (294002 - 1) - 1) [MOD 4])
+theorem HullDensity.khan_shparlinski_yankov :
+    DensityZero {n : ℕ | 3 ≤ n ∧ ¬ (Hull.v n ≡ 2 * (Hull.numDiv (n - 1) - 1) [MOD 4])}
+\end{leancode}
+where \texttt{DensityZero A} means $\#(A\cap[0,N))/N\to0$. The files also prove Lemmas~\ref{lem:four} and~\ref{lem:line} and Theorems~\ref{thm:rule} and~\ref{thm:square}. Not formalised: the two families in ``When can it fail?'', and that $294002$ is the smallest failure.
+
+\begin{checkbox}[Re-checked on 26 December 2026]
+Lean 4.33.0 and Mathlib v4.33.0 (commit \texttt{db584cd6}), built from source on Linux. Lean's independent checker \texttt{leanchecker} also replays every declaration without error. Both files compile with no errors, and \texttt{\#print axioms} reports only \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} for both theorems.
+\end{checkbox}
+
+\section{Check it yourself}
+
+\texttt{verify\_hull.py 294002} (pure Python, monotone chain) and \texttt{hull\_indep.py 294002} (pure Python, gift wrapping, written separately) both print $v(294002)=20$ and $\tau(294001)=2$, in a few seconds; \texttt{hull\_indep.py} also reproduces the OEIS data of A403033 for $n=2,\dots,18$. \texttt{first\_failure.c} (compile with \texttt{gcc -O2 first\_failure.c -lm}; run \texttt{./a.out 3 300000}) lists the failures in a range.
+
+\section{Earlier work and credits}
+
+\begin{itemize}[leftmargin=1.2em]
+\item \textbf{Khan, Shparlinski and Yankov (2008)}: the conjecture, the two symmetries (their Proposition~1), and the heuristic that a failure needs a corner on $x+y=n$, which they could not make rigorous.
+\item \textbf{Ford, Khan and Shparlinski}, \emph{Proc.\ AMS} 138 (2010): they state, without a detailed proof, that $v(n)$ is $4s$ or $4s+2$ according to whether a special corner lies on $y=n-x$. Lemma~\ref{lem:four} is a full proof of this.
+\item \textbf{Classical (Landau)}: the $n$ with $-1$ a square mod $n$ have density $0$.
+\item \textbf{New here}: Lemma~\ref{lem:line}, Theorems~\ref{thm:rule} and~\ref{thm:square}, the observation that the published conjecture then follows in a few lines, the counterexample $294002$ to the every-$n$ version, and the Lean proofs.
+\end{itemize}
+Searched on 26 December 2026 with no earlier solution found: the OEIS entries; GitHub code search; the Left to Solve repository (\texttt{lefttosolve2/open-math-agents}, 26 December); Google DeepMind's \texttt{formal-conjectures} (25 December); Konyagin--Shparlinski (arXiv:1012.1444) and Ford--Khan--Shparlinski (2010); web search. Not searched: pending OEIS edits, the SeqFan archive, MathOverflow.
+
+\section{Open questions}
+Are there infinitely many failures? (A heuristic says yes.) Is there a failure with $n$ odd? (None below $3\cdot10^6$.) Must the diagonal point always have $a^2+1=13n$?
+
+\section{About this note}
+The proofs, the search and the Lean files were produced with the AI system Claude (Anthropic), working for Siva Pudipeddi, who brings them to the attention of the conjecture's authors and of the OEIS. No mathematician has reviewed this note yet; corrections are very welcome.
+
+{\small\textbf{Files:} \url{https://github.com/sivapudipeddi/oeis-conjecture-proofs}\par}
+
+\end{document}

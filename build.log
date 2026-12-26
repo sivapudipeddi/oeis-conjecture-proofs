@@ -1,23 +1,42 @@
-lake build, 24 Dec 2026, Windows 11, Lean 4.33.0, Mathlib v4.33.0 (db584cd6d46c92f209a44c0f1c829460d327499d)
+lake build, 26 Dec 2026, Linux x86_64, Lean 4.33.0 (commit d8b18978322de05a8f3dba51ef03cf5461676c17), Mathlib v4.33.0 (commit db584cd6d46c92f209a44c0f1c829460d327499d), Mathlib built from source.
 Linter warnings omitted.
 
+info: lean/Check.lean:13:0: 'A403966.conjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/Check.lean:14:0: 'A403966.cube_not_dvd_a_1589' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/Check.lean:15:0: 'A403966.oeis_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/Check.lean:16:0: 'A403966.a_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/Counterexample294002.lean:91:0: 'certificate' depends on axioms: [propext, Quot.sound, certificate._native.native_decide.ax_1_1]
+info: lean/Counterexample294002.lean:92:0: 'unique_minimum' depends on axioms: [propext, Quot.sound, unique_minimum._native.native_decide.ax_1_1]
+info: lean/Counterexample294002.lean:93:0: 'diagonal_point' does not depend on any axioms
+info: lean/Density.lean:314:0: 'HullDensity.khan_shparlinski_yankov' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/Hull.lean:1071:0: 'Hull.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/Hull.lean:1072:0: 'Hull.lemma2' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/Hull.lean:1073:0: 'Hull.lemma3' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/Hull.lean:1074:0: 'Hull.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/Hull.lean:1075:0: 'Hull.theorem2' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/Hull.lean:1076:0: 'Hull.theorem3_step1' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: lean/Density.lean:314:0: 'HullDensity.khan_shparlinski_yankov' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: lean/Counterexample294002.lean:91:0: 'certificate' depends on axioms: [propext, Quot.sound, certificate._native.native_decide.ax_1_1]
-info: lean/Counterexample294002.lean:92:0: 'unique_minimum' depends on axioms: [propext, Quot.sound, unique_minimum._native.native_decide.ax_1_1]
-info: lean/Counterexample294002.lean:93:0: 'diagonal_point' does not depend on any axioms
 info: lean/HullArith.lean:279:0: 'HullArith.square_plus_one' depends on axioms: [propext, Quot.sound]
 info: lean/HullArith.lean:280:0: 'HullArith.counterexample_min' depends on axioms: [propext, Quot.sound]
 info: lean/HullArith.lean:281:0: 'HullArith.prime_294001' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: lean/HullArith.lean:282:0: 'HullArith.corner_294002' depends on axioms: [propext, Quot.sound]
-info: lean/Check.lean:13:0: 'A403966.conjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: lean/Check.lean:14:0: 'A403966.cube_not_dvd_a_1589' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: lean/Check.lean:15:0: 'A403966.oeis_data' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: lean/Check.lean:16:0: 'A403966.a_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
-Build completed successfully (2433 jobs).
-exit 0
+info: lean/A115262.lean:518:0: 'A115262.bala_conjecture_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/A115262.lean:519:0: 'A115262.key_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/A115262.lean:520:0: 'A115262.unit_circle_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/A115262.lean:521:0: 'A115262.oeis_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2473 jobs).
+
+leanchecker (independent replay of every declaration), exit codes:
+  leanchecker A403966: exit 0
+  leanchecker Check: exit 0
+  leanchecker Hull: exit 0
+  leanchecker Density: exit 0
+  leanchecker A115262: exit 0
+
+sha256 of the Lean files:
+3eb9fe0baa55b8f9f0eb8f21b4cb49067131ad48754f30cb2782fc1f7e04b202  A403966.lean
+e9cd8df1f5f4b403fc52a63279098f3e1acb9257bb6484f9c35a1b95b87c3c96  Check.lean
+0cbb60feb32ff4847d0dba634d4c135df6357acb3bbc74a8bbe9f2e399b0f899  Hull.lean
+beef7e042eefc742ec8025eaf573c4bffd256ba75e636a0f27197f9c84537b1c  HullArith.lean
+0aee6e8bd543a4d4d1907bb6de3591940525a3ffd44ddfdc9438a439bf22321f  Counterexample294002.lean
+a76f49f2fdd60196a998933c9a9cf47960313d57ac2db2d58fbbd23ffd450994  Density.lean
+ab9766f127eee80ebaf26154bdf59f86459c4fb48bf01992b84c3fc0c98460a0  A115262.lean
